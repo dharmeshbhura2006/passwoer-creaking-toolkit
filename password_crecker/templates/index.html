@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Security Assessment Toolkit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Password Security Assessment Toolkit</h1>
+      <p>This educational web app demonstrates safe, offline password analysis for learning purposes.</p>
+      <nav>
+        <a href="{{ url_for('dictionary') }}">Dictionary Generator</a>
+        <a href="{{ url_for('hash_demo') }}">Hash Demonstration</a>
+        <a href="{{ url_for('hash_identifier') }}">Hash Identifier</a>
+        <a href="{{ url_for('strength') }}">Password Strength Analyzer</a>
+        <a href="{{ url_for('audit') }}">Password Audit</a>
+        <a href="{{ url_for('report') }}">Report Generator</a>
+        <a href="{{ url_for('about') }}">About</a>
+      </nav>
+      <div class="card">
+        <h2>What this toolkit does</h2>
+        <ul>
+          <li>Generates sample password candidates for test policies</li>
+          <li>Shows hash outputs for sample passwords</li>
+          <li>Identifies common hashes by format</li>
+          <li>Analyzes password strength and risk</li>
+          <li>Generates an offline HTML report</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

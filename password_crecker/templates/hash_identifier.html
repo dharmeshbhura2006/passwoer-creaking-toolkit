@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hash Identifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hash Identifier</h1>
+      <p>Enter a sample hash to identify the likely format.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <form method="post">
+        <label>Hash Value</label>
+        <input name="hash_value" required>
+        <button type="submit">Identify</button>
+      </form>
+      <div class="card">
+        <h2>Status</h2>
+        <p>{{ status }}</p>
+        {% if result %}
+          <h2>Results</h2>
+          <p><strong>Algorithm:</strong> {{ result.algorithm }}</p>
+          <p><strong>Length:</strong> {{ result.length }}</p>
+          <p><strong>Risk:</strong> {{ result.risk }}</p>
+          <p><strong>Sample:</strong> {{ result.sample }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

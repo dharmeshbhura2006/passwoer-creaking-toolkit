@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Report Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Report Generator</h1>
+      <p>This report summarizes the results of the offline audit.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <div class="card">
+        <h2>Password Audit Report</h2>
+        <p><strong>Total Users:</strong> {{ report.total_users }}</p>
+        <p><strong>Weak:</strong> {{ report.weak }}</p>
+        <p><strong>Medium:</strong> {{ report.medium }}</p>
+        <p><strong>Strong:</strong> {{ report.strong }}</p>
+        <p><strong>Average Entropy:</strong> {{ report.average_entropy }} bits</p>
+        <h3>Recommendations</h3>
+        <ul>
+          {% for item in report.recommendations %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

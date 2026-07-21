@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hash Demonstration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hash Demonstration</h1>
+      <p>This page demonstrates hashing behavior on sample input only.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <form method="post">
+        <label>Password</label>
+        <input name="password" required>
+        <button type="submit">Hash</button>
+      </form>
+      <div class="card">
+        <h2>Status</h2>
+        <p>{{ status }}</p>
+        {% if result %}
+          <h2>Results</h2>
+          <p><strong>Salt:</strong> {{ result.salt }}</p>
+          <p><strong>MD5:</strong> {{ result.md5 }}</p>
+          <p><strong>SHA1:</strong> {{ result.sha1 }}</p>
+          <p><strong>SHA256:</strong> {{ result.sha256 }}</p>
+          <p><strong>SHA512:</strong> {{ result.sha512 }}</p>
+          <p><strong>Salted SHA256:</strong> {{ result.salted_sha256 }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dictionary Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Dictionary Generator</h1>
+      <p>Create safe sample password candidates from personal details.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <form method="post">
+        <label>Name</label>
+        <input name="name" required>
+        <label>Birth Year</label>
+        <input name="birth_year">
+        <label>Nickname</label>
+        <input name="nickname">
+        <label>Favorite Number</label>
+        <input name="favorite_number">
+        <button type="submit">Generate</button>
+      </form>
+      <div class="card">
+        <h2>Status</h2>
+        <p>{{ status }}</p>
+        {% if download_path %}
+          <p><a href="{{ url_for('download_dictionary') }}">Download dictionary.txt</a></p>
+        {% endif %}
+        {% if candidates %}
+          <h2>Results</h2>
+          <textarea rows="20" cols="60">{{ candidates | join('\n') }}</textarea>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

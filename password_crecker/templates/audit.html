@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Audit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Password Audit</h1>
+      <p>Upload a sample CSV file for an educational audit.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <form method="post" enctype="multipart/form-data">
+        <label>CSV file</label>
+        <input type="file" name="csv_file">
+        <button type="submit">Analyze</button>
+      </form>
+      <div class="card">
+        <h2>Status</h2>
+        <p>{{ status }}</p>
+        {% if results %}
+          <h2>Results</h2>
+          <table>
+            <tr><th>User</th><th>Strength</th><th>Risk</th><th>Entropy</th></tr>
+            {% for item in results %}
+              <tr>
+                <td>{{ item.user }}</td>
+                <td>{{ item.strength }}</td>
+                <td>{{ item.risk }}</td>
+                <td>{{ item.entropy }}</td>
+              </tr>
+            {% endfor %}
+          </table>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

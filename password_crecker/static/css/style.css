@@ -1,0 +1,256 @@
+/* ===========================
+   Global Styles
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #050b18, #0b1324, #08111f);
+  color: #ffffff;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===========================
+   Container
+=========================== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* ===========================
+   Headings
+=========================== */
+h1 {
+  color: #00d9ff;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 2.5rem;
+  text-shadow: 0 0 12px rgba(0, 217, 255, 0.6);
+}
+
+h2 {
+  color: #4cc9ff;
+  margin-bottom: 15px;
+}
+
+h3 {
+  color: #82e9ff;
+  margin-bottom: 10px;
+}
+
+/* ===========================
+   Navigation
+=========================== */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: rgba(0, 217, 255, 0.15);
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+nav a:hover {
+  background: #00d9ff;
+  color: black;
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px #00d9ff;
+}
+
+/* ===========================
+   Cards
+=========================== */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.4);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 20px rgba(0,217,255,.35);
+}
+
+/* ===========================
+   Forms
+=========================== */
+form {
+  display: grid;
+  gap: 15px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #1d3d5d;
+  background: #0e1a2b;
+  color: white;
+  outline: none;
+  transition: .3s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #00d9ff;
+  box-shadow: 0 0 12px rgba(0,217,255,.5);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+button {
+  background: linear-gradient(135deg,#00d9ff,#007bff);
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px #00d9ff;
+}
+
+/* ===========================
+   Tables
+=========================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+th {
+  background: #00d9ff;
+  color: black;
+  padding: 14px;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+tr:nth-child(even) {
+  background: rgba(255,255,255,.03);
+}
+
+tr:hover {
+  background: rgba(0,217,255,.08);
+}
+
+/* ===========================
+   Result Box
+=========================== */
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(0,217,255,.08);
+  border-left: 5px solid #00d9ff;
+  border-radius: 10px;
+}
+
+/* ===========================
+   Status Colors
+=========================== */
+.success {
+  color: #00ff95;
+  font-weight: bold;
+}
+
+.warning {
+  color: #ffd43b;
+  font-weight: bold;
+}
+
+.danger {
+  color: #ff4b5c;
+  font-weight: bold;
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+  margin-top: 50px;
+  text-align: center;
+  color: #9eb6d8;
+  font-size: 14px;
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09111d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00d9ff;
+  border-radius: 10px;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media(max-width:768px){
+
+.container{
+    padding:20px;
+}
+
+h1{
+    font-size:2rem;
+}
+
+nav{
+    flex-direction:column;
+}
+
+nav a{
+    text-align:center;
+}
+
+.card{
+    padding:18px;
+}
+
+button{
+    width:100%;
+}
+
+}

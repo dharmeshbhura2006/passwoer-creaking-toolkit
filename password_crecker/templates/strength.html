@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Password Strength Analyzer</h1>
+      <p>Analyze a sample password without attempting to crack it.</p>
+      <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+      </nav>
+      <form method="post">
+        <label>Password</label>
+        <input name="password" required>
+        <button type="submit">Analyze</button>
+      </form>
+      <div class="card">
+        <h2>Status</h2>
+        <p>{{ status }}</p>
+        {% if result %}
+          <h2>Results</h2>
+          <p><strong>Length:</strong> {{ result.length }}</p>
+          <p><strong>Uppercase:</strong> {{ result.uppercase }}</p>
+          <p><strong>Lowercase:</strong> {{ result.lowercase }}</p>
+          <p><strong>Number:</strong> {{ result.number }}</p>
+          <p><strong>Symbol:</strong> {{ result.symbol }}</p>
+          <p><strong>Repeated:</strong> {{ result.repeated }}</p>
+          <p><strong>Keyboard Pattern:</strong> {{ result.keyboard_pattern }}</p>
+          <p><strong>Common Password:</strong> {{ result.common_password }}</p>
+          <p><strong>Entropy:</strong> {{ result.entropy }} bits</p>
+          <p><strong>Score:</strong> {{ result.score }}</p>
+          <p><strong>Rating:</strong> {{ result.rating }}</p>
+          <p><strong>Recommendations:</strong></p>
+          <ul>
+            {% for item in result.recommendations %}
+              <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
